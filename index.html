@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nastro informatica teorica</title>
+<meta name="claude:search" content="Libro interattivo in italiano per studiare Elementi di informatica teorica: automi, espressioni regolari, grammatiche, automi a pila, macchine di Turing, indecidibilità, linguaggio S, numeri di Gödel, P e NP. Si leggono lezioni, si usano simulatori passo per passo, si fanno esercizi con controesempi, ripasso orale e simulazione. Aspetto scuro con accenti viola e scaffale di libri colorati.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><button id="menu" type="button" aria-label="Indice delle lezioni" aria-expanded="false" aria-controls="side">☰</button><a class="logo" href="#home" aria-label="Nastro, pagina iniziale"><span>n</span><span>a</span><span class="h">s</span><span>t</span><span>r</span><span>o</span></a><button id="sbtn" type="button">Cerca lezioni e laboratori <kbd>⌘K</kbd></button><nav aria-label="Sezioni"><a href="#laboratori">Laboratori</a><a href="#ripasso">Ripasso</a><a href="#simulazione">Simulazione</a></nav></header>
+<div class="shell"><nav id="side" aria-label="Lezioni"></nav><main id="main"><h1>Elementi di informatica teorica</h1><p>Sto caricando le lezioni.</p></main></div>
+<dialog id="search" aria-label="Cerca"><label for="q">Cerca nel corso</label><input id="q" type="text" autocomplete="off" placeholder="pumping, Gödel, riduzione…"><div id="res"></div></dialog>
+<script src="engine.js"></script><script src="ui.js"></script><script src="labs.js"></script><script src="content.js"></script><script src="app.js"></script>
+</body></html>

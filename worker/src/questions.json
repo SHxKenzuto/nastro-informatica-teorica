@@ -1,0 +1,107 @@
+{
+ "linguaggi-5": {
+  "t": "Stringhe, linguaggi e dimostrazioni",
+  "q": "Dimostra per induzione che la somma dei primi n numeri dispari è n².",
+  "r": "Base: la somma vuota vale 0 = 0². Passo: supponi che i primi n dispari sommino a n². Il dispari successivo è 2n + 1, quindi la somma dei primi n + 1 è n² + 2n + 1 = (n + 1)². L’ipotesi serve nel sostituire n² alla somma già nota."
+ },
+ "linguaggi-6": {
+  "t": "Stringhe, linguaggi e dimostrazioni",
+  "q": "Dimostra che (L*)* = L*.",
+  "r": "⊇: ogni parola di L* è un solo blocco di L*, quindi sta in (L*)*. ⊆: una parola di (L*)* è una concatenazione finita di parole di L*, e ognuna è a sua volta una concatenazione finita di parole di L. Unendo le divisioni ottieni una concatenazione finita di parole di L. Con zero blocchi hai ε, che sta in L*."
+ },
+ "automi-7": {
+  "t": "Automi finiti e macchine sequenziali",
+  "q": "Costruisci un DFA per le parole binarie che, lette come numero, sono multiple di 3. Giustifica gli stati.",
+  "r": "Tre stati, r₀, r₁, r₂: ricordano il resto modulo 3 del numero letto finora. Aggiungere un bit b trasforma n in 2n + b, quindi δ(rᵢ, b) = r₍₂ᵢ₊ᵦ₎ mod 3: r₀ →0 r₀, r₀ →1 r₁, r₁ →0 r₂, r₁ →1 r₀, r₂ →0 r₁, r₂ →1 r₂. Iniziale r₀ (ε vale 0), finale r₀. La correttezza segue per induzione dall’invariante «lo stato è il resto»."
+ },
+ "automi-8": {
+  "t": "Automi finiti e macchine sequenziali",
+  "q": "Perché scambiare finali e non finali in un NFA non dà il complemento?",
+  "r": "Perché una parola può lasciare attivi insieme un finale e un non finale. L’NFA la accetta prima dello scambio e anche dopo. Occorre prima determinizzare: in un DFA lo stato finale è unico, quindi lo scambio inverte davvero l’esito."
+ },
+ "regolari-7": {
+  "t": "Linguaggi regolari e pumping lemma",
+  "q": "Dimostra che {0ⁿ1²ⁿ ∣ n ≥ 0} non è regolare.",
+  "r": "Per assurdo sia p la costante. Prendo w = 0ᵖ1²ᵖ. Da |xy| ≤ p e |y| ≥ 1 segue y = 0ʳ con r ≥ 1. Con k = 2 ottengo 0ᵖ⁺ʳ1²ᵖ. Per stare in L servirebbero 2p + 2r simboli 1, ma sono 2p. Contraddizione per ogni taglio."
+ },
+ "regolari-8": {
+  "t": "Linguaggi regolari e pumping lemma",
+  "q": "Usa le chiusure per provare che le parole con lo stesso numero di 0 e 1 non sono un linguaggio regolare.",
+  "r": "Chiama il linguaggio E. Se fosse regolare, lo sarebbe anche E ∩ L(0*1*), perché i regolari sono chiusi per intersezione. Ma quell’intersezione è {0ⁿ1ⁿ}, che non è regolare. Contraddizione."
+ },
+ "grammatiche-7": {
+  "t": "Grammatiche context-free e forma di Chomsky",
+  "q": "Scrivi una CFG per {0ⁱ1ʲ ∣ i ≥ j} e motiva le due inclusioni.",
+  "r": "S → 0S | 0S1 | ε. Ogni produzione aggiunge zeri a sinistra e al massimo un 1 a destra per ogni zero, quindi genera solo parole 0ⁱ1ʲ con i ≥ j. Viceversa, per 0ⁱ1ʲ con i ≥ j uso i − j volte S → 0S, poi j volte S → 0S1, infine ε."
+ },
+ "grammatiche-8": {
+  "t": "Grammatiche context-free e forma di Chomsky",
+  "q": "Converti in CNF: S → aSb | ε.",
+  "r": "S₀ → S; annullabili S e S₀. Tolgo le vuote: S₀ → S | ε, S → aSb | ab. Tolgo l’unitaria: S₀ → aSb | ab | ε. Con T → a, U → b e X → SU: S₀ → TX | TU | ε, S → TX | TU, X → SU, T → a, U → b."
+ },
+ "pila-6": {
+  "t": "Automi a pila ed equivalenza con le grammatiche",
+  "q": "Descrivi un PDA per {0ⁱ1ʲ ∣ i > j}.",
+  "r": "Nella prima fase metto una X per ogni 0. Nella seconda tolgo una X per ogni 1. Se manca una X mentre leggo un 1, il ramo si blocca. Vado nello stato finale con una mossa ε solo se in cima c’è ancora una X: significa che almeno uno zero non è stato abbinato. Accetto se a quel punto l’input è finito."
+ },
+ "pila-7": {
+  "t": "Automi a pila ed equivalenza con le grammatiche",
+  "q": "Perché un PDA non riesce a controllare ww, mentre riesce con wwᴿ?",
+  "r": "La pila restituisce i simboli in ordine inverso. In wwᴿ è proprio ciò che serve: la seconda metà letta da sinistra coincide con la pila letta dalla cima. In ww il primo simbolo da confrontare sta sul fondo, sotto tutti gli altri. Questa è un’intuizione. La prova che ww non è context-free usa il pumping lemma con 0ᵖ1ᵖ0ᵖ1ᵖ."
+ },
+ "gerarchia-7": {
+  "t": "Limiti dei context-free e gerarchia di Chomsky",
+  "q": "Mostra che {0ⁱ1ⁱ2ʲ} è context-free e spiega perché la sua intersezione con {0ⁱ1ʲ2ʲ} conta.",
+  "r": "S → AB, A → 0A1 | ε, B → 2B | ε. È la concatenazione di due CFL. In modo simmetrico S → CD, C → 0C | ε, D → 1D2 | ε genera {0ⁱ1ʲ2ʲ}. L’intersezione impone i due confronti insieme e vale {0ⁿ1ⁿ2ⁿ}, che non è CF. Quindi i CFL non sono chiusi per intersezione."
+ },
+ "turing-6": {
+  "t": "Macchine di Turing e modelli equivalenti",
+  "q": "Descrivi a parole una macchina che decide {ww ∣ w ∈ {0,1}*} e perché termina.",
+  "r": "1) Controllo che la lunghezza sia pari, altrimenti rifiuto. 2) Trovo la metà marcando alternativamente il primo e l’ultimo simbolo non marcato. 3) Confronto il primo simbolo non controllato della prima metà con quello della seconda: se differiscono rifiuto, altrimenti li marco. 4) Finiti i simboli, accetto. Ogni fase fa scansioni finite e ogni giro marca nuovi simboli, che sono in numero finito, quindi termina."
+ },
+ "turing-7": {
+  "t": "Macchine di Turing e modelli equivalenti",
+  "q": "Spiega come un nastro solo simula due nastri.",
+  "r": "Scrivo # nastro1 # nastro2 # e uso simboli marcati per le posizioni delle testine. Per ogni passo: una scansione raccoglie nello stato i due simboli marcati, una seconda scansione scrive e sposta i marcatori secondo δ. Se una testina esce dalla sua zona, faccio spazio spostando il resto. Per induzione sui passi, la codifica rappresenta sempre la configurazione simulata."
+ },
+ "indecidibilita-7": {
+  "t": "Enumerazione, macchina universale e indecidibilità",
+  "q": "Dimostra che HALT_TM è indecidibile con una riduzione da A_TM.",
+  "r": "Dato ⟨M, w⟩ costruisco M′: simula M sul suo input. Se M accetta, M′ si ferma. Se M rifiuta, M′ entra in un ciclo. Restituisco ⟨M′, w⟩. Se M accetta w, M′ si ferma. Se M rifiuta o diverge su w, M′ non si ferma. Quindi ⟨M, w⟩ ∈ A_TM ⇔ ⟨M′, w⟩ ∈ HALT_TM. f è totale perché scrive solo un codice, e per input malformati restituisce un’istanza no fissata. Un decisore per HALT_TM deciderebbe A_TM: contraddizione."
+ },
+ "indecidibilita-8": {
+  "t": "Enumerazione, macchina universale e indecidibilità",
+  "q": "Dimostra che {⟨N⟩ ∣ L(N) ≠ ∅} è riconoscibile ma non decidibile.",
+  "r": "Riconoscibile: simulo N a turni su tutte le parole e accetto appena una simulazione accetta. Non decidibile: da ⟨M, w⟩ costruisco N che ignora il proprio input e simula M su w, accettando se M accetta. Se M accetta w, L(N) = Σ*; altrimenti L(N) = ∅. Dunque A_TM si riduce a questo linguaggio."
+ },
+ "calcolabili-6": {
+  "t": "Funzioni calcolabili e linguaggio S",
+  "q": "Mostra che la sottrazione troncata x ∸ y è primitiva ricorsiva.",
+  "r": "Prima il predecessore: pred(0) = 0, pred(i + 1) = i, cioè una proiezione sull’indice. Poi x ∸ 0 = x e x ∸ (i + 1) = pred(x ∸ i). La base è una proiezione, l’aggiornamento è la composizione di pred con la proiezione sul valore corrente."
+ },
+ "calcolabili-7": {
+  "t": "Funzioni calcolabili e linguaggio S",
+  "q": "Scrivi un programma S che calcola 2x e indica l’invariante.",
+  "r": "Z ← Z + 1; [A] IF X ≠ 0 GOTO B; IF Z ≠ 0 GOTO E; [B] X ← X − 1; Y ← Y + 1; Y ← Y + 1; IF Z ≠ 0 GOTO A. Alla riga A vale sempre 2X + Y = 2x₁. X cala di uno a ogni giro, quindi arriva a zero e in quel momento Y = 2x₁. Puoi provarlo nel laboratorio."
+ },
+ "godel-6": {
+  "t": "Numerazioni di Gödel e simulazione",
+  "q": "Calcola il numero del programma formato dalla sola riga Y ← Y + 1.",
+  "r": "Nessuna etichetta: a = 0. Incremento: b = 1. Y è la variabile 1: c = 0. ⟨1, 0⟩ = 2¹·1 − 1 = 1. ⟨0, 1⟩ = 2⁰·3 − 1 = 2. Il codice della lista è 2² = 4 e il numero del programma è 4 − 1 = 3."
+ },
+ "godel-7": {
+  "t": "Numerazioni di Gödel e simulazione",
+  "q": "Spiega perché STP è primitivo ricorsivo ma il problema dell’arresto è indecidibile.",
+  "r": "STP riceve il limite t: la configurazione si ottiene con esattamente t aggiornamenti, cioè per ricorsione primitiva. L’arresto chiede se esiste un t, senza alcun limite. La ricerca trova t quando esiste, ma non può mai concludere che non esista. Che non ci sia un metodo alternativo lo garantisce la diagonalizzazione."
+ },
+ "complessita-7": {
+  "t": "Complessità, P, NP e riduzioni polinomiali",
+  "q": "Dimostra che 3n² + 5n + 2 ∈ O(n²).",
+  "r": "Per n ≥ 1 vale 5n ≤ 5n² e 2 ≤ 2n². Quindi 3n² + 5n + 2 ≤ 10n². Con c = 10 e n₀ = 1 la definizione è soddisfatta."
+ },
+ "complessita-8": {
+  "t": "Complessità, P, NP e riduzioni polinomiali",
+  "q": "Confronta la riduzione A_TM ≤ₘ HALT_TM con 3-SAT ≤ₚ Clique.",
+  "r": "In entrambe trasformo ogni istanza del problema noto in una del nuovo e provo le due direzioni dell’equivalenza. Nella prima basta che la trasformazione sia calcolabile e totale, e si trasferisce l’indecidibilità. Nella seconda deve anche essere polinomiale, e si trasferisce la NP-difficoltà. 3-SAT e Clique sono comunque decidibili."
+ }
+}

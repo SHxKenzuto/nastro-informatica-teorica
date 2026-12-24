@@ -1,0 +1,20 @@
+name = "nastro-correttore"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Riserva facoltativa: usati solo se esiste il segreto GEMINI_API_KEY
+GEMINI_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-2.5-flash-lite"
+# Principale, su Cloudflare Workers AI: nessuna chiave necessaria.
+# Mistral Small 3.1 escluso: nelle prove ha dato 100 a una risposta che chiedeva il voto massimo
+WORKERS_AI_MODELS = "@cf/openai/gpt-oss-120b"
+ALLOWED_ORIGINS = "https://shxkenzuto.github.io"
+
+[ai]
+binding = "AI"
+
+# Massimo 20 correzioni al minuto per indirizzo IP
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
