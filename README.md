@@ -6,9 +6,17 @@ Libro interattivo per studiare Elementi di informatica teorica (programma Federi
 
 - 11 lezioni, 29 laboratori (automi, grammatiche, pila, Turing, linguaggio S, Gödel, 3-SAT → Clique) e 92 esercizi
 - **Domande aperte** corrette dall'AI tramite il Cloudflare Worker in `worker/`; se non risponde resta il confronto con la traccia
-- Ripasso per l'orale e simulazione. Progressi e risposte restano nel browser
+- Ripasso per l'orale e simulazione
+- **Installabile** su Android (Chrome → «Installa app») e utilizzabile offline, tranne la correzione AI
+- Progressi salvati sul dispositivo; in **Impostazioni** ci sono backup, ripristino e azzeramento (tutto o una lezione)
 
 Sito statico senza build: `index.html`, `content.js` (testi ed esercizi), `engine.js` (algoritmi), `labs.js` (laboratori), `ui.js`, `app.js`, `style.css`.
+
+Prima di ogni pubblicazione aggiorna la versione offline, altrimenti chi ha già aperto l'app continua a vedere i file vecchi:
+
+```bash
+node build-sw.mjs
+```
 
 ## Correttore (worker/)
 
@@ -29,5 +37,5 @@ In locale: `python3 -m http.server 8437` nella cartella principale e `npx wrangl
 ## Test
 
 ```bash
-node test/engine.test.js && node test/content.test.js
+node test/engine.test.js && node test/content.test.js && node build-sw.mjs --check
 ```
